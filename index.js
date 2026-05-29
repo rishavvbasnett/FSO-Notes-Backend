@@ -1,9 +1,10 @@
 import express from "express";
-import cors from 'cors'
+import cors from "cors";
 
 const app = express();
 app.use(express.json());
-app.use(cors())
+app.use(cors());
+app.use(express.static("dist"));
 
 let notes = [
   {
@@ -40,7 +41,7 @@ app.get("/api/notes/:id", (req, res) => {
 app.post("/api/notes", (req, res) => {
   const sentNote = req.body;
   sentNote.id = generateId();
-  notes.append(sentNote);
+  notes.push(sentNote);
   res.json(sentNote);
 });
 
@@ -48,4 +49,7 @@ const generateId = () => {
   return Math.floor(Math.random() * 100000);
 };
 
-app.listen(3001);
+const PORT = process.env.PORT || 3001;
+app.listen(PORT, () => {
+  console.log("Server is running on PORT: ", PORT, "...");
+});
