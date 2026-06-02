@@ -4,7 +4,7 @@ import cors from "cors";
 const app = express();
 app.use(express.json());
 app.use(cors());
-app.use(express.static());
+app.use(express.static('dist'));
 
 let notes = [
   {
@@ -29,7 +29,6 @@ app.get("/", (req, res) => {
 });
 
 app.get("/api/notes", (req, res) => {
-  console.log(notes);
   res.json(notes);
 });
 
